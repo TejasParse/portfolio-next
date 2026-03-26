@@ -1,26 +1,259 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #111c2e;
+  --foreground: #edf4ff;
+  --muted: #8ea0bc;
+  --surface: rgba(31, 45, 68, 0.86);
+  --surface-strong: rgba(37, 53, 79, 0.92);
+  --line: rgba(148, 163, 184, 0.14);
+  --accent: #7dd3fc;
+  --accent-secondary: #8b5cf6;
+  --accent-tertiary: #22d3ee;
+  --shadow: 0 24px 80px rgba(2, 6, 23, 0.46);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-muted: var(--muted);
+  --font-sans: "Avenir Next", "Segoe UI", "Helvetica Neue", sans-serif;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
+  background:
+    radial-gradient(circle at 12% 10%, rgba(34, 211, 238, 0.18), transparent 26%),
+    radial-gradient(circle at 86% 8%, rgba(139, 92, 246, 0.18), transparent 26%),
+    radial-gradient(circle at 50% 100%, rgba(56, 189, 248, 0.16), transparent 40%),
+    linear-gradient(180deg, #1a2940 0%, #152338 52%, #111c2d 100%);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  min-height: 100vh;
+}
+
+body::before {
+  animation: grid-pan 32s linear infinite;
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.035) 1px, transparent 1px);
+  background-position: center center;
+  background-size: 56px 56px;
+  content: "";
+  inset: 0;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.88), transparent 92%);
+  pointer-events: none;
+  position: fixed;
+  z-index: -1;
+}
+
+body::after {
+  background:
+    radial-gradient(circle at 20% 18%, rgba(255, 255, 255, 0.12) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 72% 14%, rgba(255, 255, 255, 0.1) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 38% 62%, rgba(255, 255, 255, 0.08) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 86% 52%, rgba(255, 255, 255, 0.1) 0 1px, transparent 1.5px);
+  background-size: 240px 240px;
+  content: "";
+  inset: 0;
+  opacity: 0.45;
+  pointer-events: none;
+  position: fixed;
+  z-index: -1;
+}
+
+::selection {
+  background: rgba(125, 211, 252, 0.22);
+  color: var(--foreground);
+}
+
+a {
+  transition:
+    color 180ms ease,
+    transform 180ms ease,
+    border-color 180ms ease,
+    background-color 180ms ease;
+}
+
+.balance {
+  text-wrap: balance;
+}
+
+.surface-card {
+  backdrop-filter: blur(18px);
+  background: var(--surface);
+  border: 1px solid rgba(71, 85, 105, 0.9);
+  box-shadow: var(--shadow);
+}
+
+.surface-card-strong {
+  backdrop-filter: blur(18px);
+  background: var(--surface-strong);
+  border: 1px solid rgba(88, 107, 136, 0.9);
+  box-shadow: var(--shadow);
+}
+
+.section-kicker {
+  color: var(--muted);
+  display: inline-flex;
+  font-size: 0.73rem;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.gradient-text {
+  background-image: linear-gradient(
+    115deg,
+    #f8fbff 10%,
+    var(--accent) 46%,
+    var(--accent-secondary) 92%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.nav-link {
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: var(--muted);
+  display: inline-flex;
+  font-size: 0.92rem;
+  font-weight: 600;
+  padding: 0.55rem 0.9rem;
+}
+
+.nav-link:hover {
+  background: rgba(15, 23, 42, 0.9);
+  border-color: rgba(71, 85, 105, 0.8);
+  color: var(--foreground);
+}
+
+.data-chip {
+  background: rgba(10, 16, 29, 0.88);
+  border: 1px solid rgba(51, 65, 85, 0.9);
+  border-radius: 999px;
+  color: var(--foreground);
+  display: inline-flex;
+  font-size: 0.86rem;
+  font-weight: 600;
+  gap: 0.35rem;
+  padding: 0.7rem 0.95rem;
+}
+
+.skills-grid {
+  position: relative;
+}
+
+.skill-card {
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.skill-card:hover {
+  border-color: rgba(100, 116, 139, 0.9);
+  box-shadow:
+    0 0 0 1px rgba(51, 65, 85, 0.9),
+    0 24px 60px rgba(2, 6, 23, 0.42);
+  transform: translateY(-3px);
+}
+
+.skill-chip {
+  backdrop-filter: blur(12px);
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    background-color 180ms ease;
+}
+
+.skill-chip:hover {
+  transform: translateY(-1px);
+}
+
+.soft-ring {
+  box-shadow:
+    0 0 0 1px rgba(51, 65, 85, 0.9),
+    0 16px 40px rgba(2, 6, 23, 0.34);
+}
+
+.experience-details > summary {
+  list-style: none;
+}
+
+.experience-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.project-details > summary {
+  list-style: none;
+}
+
+.project-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.experience-chevron {
+  transition: transform 180ms ease;
+}
+
+.experience-details[open] .experience-chevron,
+.project-details[open] .experience-chevron {
+  transform: rotate(180deg);
+}
+
+.experience-panel {
+  transform-origin: top;
+}
+
+.project-panel {
+  transform-origin: top;
+}
+
+.experience-details[open] .experience-panel,
+.project-details[open] .project-panel {
+  animation: experience-reveal 220ms ease;
+}
+
+@keyframes experience-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes grid-pan {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(48px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
